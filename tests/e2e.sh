@@ -961,8 +961,8 @@ else
   check k2.build.orphan_taxid_reported k2_orphan
 
   cell40() {
-    # 40-bit cells should classify as well as 32-bit cells.  With fewer than
-    # 129 taxa value_bits is below 8 and hashed_key drops key bits.
+    # 40-bit cells should classify as well as 32-bit cells, also with fewer
+    # than 129 taxa, when value_bits is below 8 and keys are over 32 bits.
     k2_build k2db40 --threads "$BT" --cht-cell-size 40 || return 1
     k2 classify --db k2db40 --paired --output c40.out "$R1" "$R2" || return 1
     local h32 h40
@@ -973,8 +973,7 @@ else
     accuracy c40.out && [ $rc_check -eq 0 ] &&
       perl -e 'exit !($ARGV[1] >= 0.98 * $ARGV[0])' "$h32" "$h40"
   }
-  xfail_check k2.build.cht_cell_40 "40-bit cells with value_bits < 8 lose key bits in 32-bit int shifts (compact_hash.h CompactHashCell40::hashed_key)" \
-    cell40
+  check k2.build.cht_cell_40 cell40
 fi
 
 # ---------------------------------------------------------------------------

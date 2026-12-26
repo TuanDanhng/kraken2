@@ -82,8 +82,6 @@ def main(db):
           f"next growth costs a key bit")
     check(h["key_bits"] >= 12, "warn", f"only {h['key_bits']} key bits")
     check(fp < 1e-3, "warn", f"est. false key match per absent minimizer {fp:.2e}")
-    check(not (h["cell_bits"] == 40 and h["value_bits"] < 8), "fail",
-          "40-bit cells with value_bits < 8 lose key bits (compact_hash.h:62)")
     check(t["max_external"] < 2 ** 31, "warn",
           "external taxid >= 2^31 (build_db.h:155 int, reports.cc:176 uint32_t)")
     check(t["orphans"] == 0, "warn",

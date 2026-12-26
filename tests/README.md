@@ -137,7 +137,6 @@ A PR that intentionally changes output should include regenerated golden files
 | `negative.long_opts` | An `opts.k2d` larger than 64 bytes is read into a stack struct and crashes `classify` (`classify.cc`) |
 | `negative.names_dmp_without_trailer` | A `names.dmp` without a trailing tab-pipe gives every taxon an empty name, with no error (`taxonomy.cc`) |
 | `build.orphan_taxid_reported` | `kraken2-build` silently drops sequences whose taxid is absent from `nodes.dmp` (`taxonomy.cc` `MarkNode`). `k2 build` reports them. |
-| `k2.build.cht_cell_40` | 40-bit cells with fewer than 129 taxa lose key bits in `int` shifts (`compact_hash.h` `CompactHashCell40::hashed_key`) |
 
 ## How `data/mhg_*.fq` was made
 

@@ -60,7 +60,7 @@ struct CompactHashCell40 {
 
   inline hkey_t hashed_key(size_t value_bits) {
     size_t key_bits = 32 - value_bits;
-    return (a >> value_bits | b << key_bits);
+    return a >> value_bits | (hkey_t) b << key_bits;
   }
 
   inline hvalue_t value(size_t value_bits) {
